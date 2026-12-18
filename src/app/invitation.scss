@@ -794,6 +794,10 @@ main.play .amp { animation: bloom 1.4s $ease forwards 2.75s; }
 /* =====================================================================
    Responsive
    ===================================================================== */
+@media (max-height: 760px) {
+  .scroll-cue { display: none; }
+}
+
 @media (max-width: 860px) {
   .couple {
     grid-template-columns: 1fr;

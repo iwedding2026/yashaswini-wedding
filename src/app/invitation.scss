@@ -101,8 +101,9 @@ $ease-door: cubic-bezier(.77, 0, .18, 1);
 
 .seal {
   position: relative;
-  width: 132px;
-  height: 132px;
+  width: 184px;
+  height: 184px;
+  padding: 0;
   border: none;
   border-radius: 50%;
   cursor: pointer;
@@ -127,18 +128,8 @@ $ease-door: cubic-bezier(.77, 0, .18, 1);
 }
 
 .seal-mono {
-  position: relative;
-  font-family: var(--f-script);
-  font-size: 2.9rem;
-  color: var(--paper);
-  letter-spacing: .02em;
-
-  em {
-    font-style: normal;
-    font-size: 1.8rem;
-    color: var(--blush);
-    margin: 0 .1em;
-  }
+  position: absolute;
+  inset: 6px;
 }
 
 .gate-btn {
@@ -834,6 +825,8 @@ main.play .amp { animation: bloom 1.4s $ease forwards 2.75s; }
   section { padding-left: 1.8rem; padding-right: 1.8rem; }
 
   .door .door-inner { inset: 10px; }
+
+  .seal { width: 164px; height: 164px; }
 
   .t-track { left: 24px; }
 

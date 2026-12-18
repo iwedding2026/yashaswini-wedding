@@ -13,6 +13,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { RevealDirective } from './reveal.directive';
 import { FlowerComponent } from './flower.component';
 import { PetalsComponent } from './petals.component';
+import { MonogramComponent } from './monogram.component';
 
 interface Person {
   role: string;
@@ -39,7 +40,7 @@ function calendarLink(title: string, start: string, end: string, details: string
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RevealDirective, FlowerComponent, PetalsComponent],
+  imports: [RevealDirective, FlowerComponent, PetalsComponent, MonogramComponent],
   templateUrl: './invitation.html',
   styleUrl: './invitation.scss',
 })

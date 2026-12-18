@@ -1,0 +1,179 @@
+<!-- ============ Opening envelope ============ -->
+@if (!opened()) {
+  <div class="gate" [class.opening]="opening()">
+    <div class="door left"><div class="door-inner"></div></div>
+    <div class="door right"><div class="door-inner"></div></div>
+
+    <div class="gate-content">
+      <p class="gate-kicker">You are cordially invited</p>
+      <button class="seal" type="button" (click)="open()" aria-label="Open the invitation">
+        <span class="seal-ring"></span>
+        <span class="seal-mono">Y<em>&amp;</em>D</span>
+      </button>
+      <p class="gate-names">Yashaswini &amp; Deekshith</p>
+      <button class="gate-btn" type="button" (click)="open()">Tap to open</button>
+    </div>
+  </div>
+}
+
+<!-- ============ Ambient layers ============ -->
+<div class="progress" #progress><span></span></div>
+
+<div class="frame" #frame [class.drawn]="opening()" [class.live]="introDone()">
+  <span class="frame-line outer"></span>
+  <span class="frame-line inner"></span>
+  <app-flower class="corner tl" [size]="64" />
+  <app-flower class="corner tr" [size]="64" />
+  <app-flower class="corner bl" [size]="64" />
+  <app-flower class="corner br" [size]="64" />
+</div>
+
+@if (opening()) {
+  <app-petals />
+}
+
+<main [class.play]="opening()">
+  <!-- ============ Hero ============ -->
+  <section class="hero" #hero>
+    <div class="hero-inner">
+      <p class="kicker anim" style="--d: 1.5s">With the blessings of our families</p>
+      <p class="italic lead anim" style="--d: 1.8s">Together with our loved ones</p>
+
+      <h1 class="names">
+        <span class="name" aria-label="Yashaswini">
+          @for (ch of brideLetters; track $index) {
+            <span class="ch" [style.--i]="$index" aria-hidden="true">{{ ch }}</span>
+          }
+        </span>
+        <span class="amp">&amp;</span>
+        <span class="name" aria-label="Deekshith">
+          @for (ch of groomLetters; track $index) {
+            <span class="ch late" [style.--i]="$index" aria-hidden="true">{{ ch }}</span>
+          }
+        </span>
+      </h1>
+
+      <div class="hero-date anim" style="--d: 4.2s">
+        <span class="rule"></span>
+        <span>14 · January · 2027</span>
+        <span class="rule"></span>
+      </div>
+    </div>
+
+    <button class="scroll-cue anim" style="--d: 4.6s" type="button" (click)="scrollToContent()" aria-label="Scroll down">
+      <span class="mouse"><span class="wheel"></span></span>
+      <span class="cue-text">Scroll</span>
+    </button>
+  </section>
+
+  <!-- ============ Families ============ -->
+  <section class="families" id="families">
+    <div class="ornament" appReveal="zoom">
+      <span class="o-line"></span><app-flower [size]="34" /><span class="o-line"></span>
+    </div>
+
+    <div class="couple">
+      <article class="person" appReveal="left">
+        <p class="role">{{ bride.role }}</p>
+        <h2 class="person-name">{{ bride.name }}</h2>
+        @for (line of bride.lines; track $index) {
+          <p class="detail" appReveal="up" [revealDelay]="250 + $index * 150">{{ line }}</p>
+        }
+      </article>
+
+      <div class="big-amp" appReveal="zoom" [revealDelay]="200">&amp;</div>
+
+      <article class="person" appReveal="right">
+        <p class="role">{{ groom.role }}</p>
+        <h2 class="person-name">{{ groom.name }}</h2>
+        @for (line of groom.lines; track $index) {
+          <p class="detail" appReveal="up" [revealDelay]="250 + $index * 150">{{ line }}</p>
+        }
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Invitation message ============ -->
+  <section class="message">
+    <p class="message-text">
+      @for (w of inviteWords; track $index) {
+        <span class="word" appReveal="blur" [revealDelay]="$index * 70">{{ w }}</span>{{ ' ' }}
+      }
+    </p>
+  </section>
+
+  <!-- ============ Countdown ============ -->
+  <section class="countdown">
+    <p class="kicker" appReveal="spread">Counting down to the Muhurtham</p>
+    @if (!countdown().done) {
+      <div class="cd-grid">
+        @for (u of countdown().units; track u.label; let i = $index) {
+          <div class="cd-cell" appReveal="up" [revealDelay]="i * 120">
+            <span class="cd-num">
+              @if (u.label === 'Days') { {{ u.value }} } @else { {{ pad(u.value) }} }
+            </span>
+            <span class="cd-label">{{ u.label }}</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="italic just-married" appReveal="zoom">Happily married — thank you for your blessings!</p>
+    }
+  </section>
+
+  <!-- ============ Events ============ -->
+  <section class="events" id="events">
+    <p class="kicker" appReveal="spread">Celebrations</p>
+    <h2 class="section-title" appReveal="up">Save the dates</h2>
+
+    <div class="timeline" #timeline>
+      <span class="t-track"><span class="t-fill"></span></span>
+
+      @for (e of events; track e.title; let i = $index; let odd = $odd) {
+        <div class="t-item" [class.flip]="odd">
+          <div class="t-node" appReveal="zoom"><app-flower [size]="40" /></div>
+          <article class="event-card" [appReveal]="odd ? 'right' : 'left'" [revealDelay]="150">
+            <p class="event-title">{{ e.title }}</p>
+            <p class="event-date">{{ e.date }}</p>
+            <p class="event-time">{{ e.time }}</p>
+            <p class="event-note">{{ e.note }}</p>
+            <a class="pill" [href]="e.calendarUrl" target="_blank" rel="noopener">Add to calendar</a>
+          </article>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ Venue ============ -->
+  <section class="venue">
+    <p class="italic venue-label" appReveal="up">Venue</p>
+    <h2 class="venue-name" appReveal="blur" [revealDelay]="100">{{ venue.name }}</h2>
+    @for (line of venue.lines; track $index) {
+      <p class="detail" appReveal="up" [revealDelay]="250 + $index * 120">{{ line }}</p>
+    }
+
+    <div class="map-frame" appReveal="zoom" [revealDelay]="300">
+      <iframe
+        [src]="mapUrl"
+        title="Map to Sanman Regency"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+
+    <a class="pill solid" [href]="venue.directions" target="_blank" rel="noopener" appReveal="up" [revealDelay]="400">
+      Get directions
+    </a>
+  </section>
+
+  <!-- ============ Closing ============ -->
+  <section class="closing">
+    <div class="closing-flowers" appReveal="zoom">
+      <app-flower [size]="44" /><app-flower class="mid" [size]="60" /><app-flower [size]="44" />
+    </div>
+    <p class="italic closing-line" appReveal="up">Your presence and blessings will make our day complete.</p>
+    <p class="signature" appReveal="blur" [revealDelay]="250">With love, Yashaswini</p>
+  </section>
+
+  <footer class="footer">Yashaswini &amp; Deekshith · 14.01.2027</footer>
+</main>

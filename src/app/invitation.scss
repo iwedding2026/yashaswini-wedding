@@ -333,7 +333,7 @@ main.play .hero::after { opacity: 1; }
 .name {
   display: block;
   font-family: var(--f-display);
-  font-size: clamp(2.7rem, 10.5vw, 6.6rem);
+  font-size: calc(clamp(2.7rem, 10.5vw, 6.6rem) - 5px);
   color: var(--maroon);
   letter-spacing: .01em;
   text-shadow: 0 6px 30px rgba(107, 35, 56, .12);
